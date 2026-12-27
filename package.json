@@ -1,6 +1,6 @@
 {
   "name": "nodealign",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Zero-setup check that engines, @types/node, tsconfig and .nvmrc agree on a Node version",
   "keywords": [
     "node",

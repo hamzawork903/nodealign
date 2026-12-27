@@ -157,7 +157,8 @@ jobs:
 - Only `tsconfig.json` is read, not `tsconfig.build.json` and the like unless it extends them.
 - `engines`, pins and `@types/node` are read from the given folder only, so in a workspace a hoisted
   `@types/node` is not seen; the package's own `devDependencies` range is used instead.
-- Single ESNext features in `lib`, such as `esnext.disposable`, are not judged.
+- `esnext` in `lib`, and single features such as `esnext.disposable`, are not judged: `esnext` is a
+  common framework default (Next.js). `esnext` as `target` is still reported.
 - `lts/*`, `node` and similar aliases name no version, so they are skipped with a note.
 
 ## Publishing

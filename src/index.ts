@@ -290,7 +290,9 @@ export function run(options: Options = {}): Result {
       if (!setting) continue;
       const newer = ([] as unknown[])
         .concat(setting.raw)
-        .filter((name): name is string => typeof name === "string" && (esYear(name) ?? 0) > ceiling[key]);
+        .filter((name): name is string => typeof name === "string" && (esYear(name) ?? 0) > ceiling[key])
+        // "esnext" in lib is a common framework default (Next.js), so it says nothing about Node.
+        .filter((name) => key === "target" || name.toLowerCase() !== "esnext");
       if (!newer.length) continue;
       const verb = newer.length === 1 ? "is" : "are";
       add(

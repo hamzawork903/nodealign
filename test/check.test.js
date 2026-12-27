@@ -121,6 +121,17 @@ test("lib newer than Node supports lists only the newer entries", (t) => {
   );
 });
 
+test("esnext is not judged in lib, but is in target", (t) => {
+  const files = (tsconfig) => ({ "package.json": manifest(">=22"), "tsconfig.json": tsconfig });
+  const check = (tsconfig) => run({ dir: project(t, files(tsconfig)) });
+  assert.equal(check(target("ES2017", ["dom", "dom.iterable", "esnext"])).ok, true);
+  assert.equal(check(target("ES2017", ["ESNext"])).ok, true);
+  assert.deepEqual(rules(check(target("ESNext", ["esnext"]))), ["target-node"]);
+  const mixed = check(target("ES2017", ["esnext", "ES2025"]));
+  assert.equal(mixed.findings.length, 1);
+  assert.match(mixed.findings[0].message, /^tsconfig lib ES2025 is newer/);
+});
+
 test("lib ES2024 on Node 18 is too new", (t) => {
   const dir = project(t, {
     "package.json": manifest(">=18"),
