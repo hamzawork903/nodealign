@@ -71,15 +71,15 @@ function readJson(file: string, label: string): Parsed {
 }
 
 function readIgnore(manifest: Json): string[] {
-  const config = manifest.nodedoctor;
+  const config = manifest.nodealign;
   if (config === undefined) return [];
   if (typeof config !== "object" || config === null || Array.isArray(config)) {
-    throw new Error(`"nodedoctor" in package.json must be an object`);
+    throw new Error(`"nodealign" in package.json must be an object`);
   }
   for (const [name, value] of Object.entries(config)) {
-    if (name !== "ignore") throw new Error(`unknown key "nodedoctor.${name}" in package.json`);
+    if (name !== "ignore") throw new Error(`unknown key "nodealign.${name}" in package.json`);
     if (!Array.isArray(value) || !value.every((item) => typeof item === "string")) {
-      throw new Error(`wrong type for "nodedoctor.ignore" in package.json`);
+      throw new Error(`wrong type for "nodealign.ignore" in package.json`);
     }
   }
   return (config as { ignore?: string[] }).ignore ?? [];

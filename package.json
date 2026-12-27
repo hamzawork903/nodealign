@@ -1,5 +1,5 @@
 {
-  "name": "nodedoctor",
+  "name": "nodealign",
   "version": "0.1.0",
   "description": "Zero-setup check that engines, @types/node, tsconfig and .nvmrc agree on a Node version",
   "keywords": [
@@ -20,14 +20,14 @@
   "author": "Hamza",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/hamzawork903/nodedoctor.git"
+    "url": "git+https://github.com/hamzawork903/nodealign.git"
   },
   "bugs": {
-    "url": "https://github.com/hamzawork903/nodedoctor/issues"
+    "url": "https://github.com/hamzawork903/nodealign/issues"
   },
-  "homepage": "https://github.com/hamzawork903/nodedoctor#readme",
+  "homepage": "https://github.com/hamzawork903/nodealign#readme",
   "bin": {
-    "nodedoctor": "dist/cli.js"
+    "nodealign": "dist/cli.js"
   },
   "main": "dist/index.js",
   "types": "dist/index.d.ts",

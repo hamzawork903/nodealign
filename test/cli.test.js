@@ -76,12 +76,12 @@ test("cli: errors exit 2", () => {
   for (const args of [["--nope"], ["--ignore"], ["--ignore", "nope"], ["a", "b"], ["gone"]]) {
     const result = cli(args, fixture("clean"));
     assert.equal(result.status, 2, args.join(" "));
-    assert.match(result.stderr, /^nodedoctor: /);
+    assert.match(result.stderr, /^nodealign: /);
   }
 });
 
 test("cli: --help, --version and no escape codes when piped", () => {
-  assert.match(cli(["--help"]).stdout, /Usage: nodedoctor/);
+  assert.match(cli(["--help"]).stdout, /Usage: nodealign/);
   assert.equal(cli(["--version"]).stdout.trim(), require("../package.json").version);
   assert.ok(!cli([fixture("demo")]).stdout.includes("\x1b"));
 });

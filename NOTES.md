@@ -1,6 +1,6 @@
-# nodedoctor: notes
+# nodealign: notes
 
-Not run (no shell in the session): `npm install`, `tsc`, the tests (`cd nodedoctor && npm test`),
+Not run (no shell in the session): `npm install`, `tsc`, the tests (`cd nodealign && npm test`),
 `npm pack --dry-run`, the README example and both GitHub Actions workflows. Nothing was published.
 
 Untested example output: the README's before and after output has not been run by hand.
@@ -18,7 +18,8 @@ Untested example output: the README's before and after output has not been run b
 
 ## Checked on the npm registry, 27 Dec 2026
 
-- `nodedoctor` returned 404. That does not rule out npm refusing it as too similar to another name.
+- `nodealign` returned 404. The first name, `nodedoctor`, was refused by npm as too similar to
+  `node-doctor`.
 - check-node-types 1.0.0 can take its target from `volta.node`, `.nvmrc` and `.node-version` as well
   as `engines`, so it covers more than "engines vs @types/node".
 - check-engine checks installed versions against your own `engines`, not your dependencies'.
@@ -26,5 +27,5 @@ Untested example output: the README's before and after output has not been run b
 
 ## Before publishing
 
-- `nodedoctor/` must be its own repository (`hamzawork903/nodedoctor`) for `publish.yml` to run, with
+- `nodealign/` must be its own repository (`hamzawork903/nodealign`) for `publish.yml` to run, with
   the `NPM_TOKEN` secret set.

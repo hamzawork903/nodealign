@@ -4,4 +4,4 @@
 
 - First version: checks `engines.node`, `@types/node`, `tsconfig.json` `target` and `lib`, `.nvmrc`,
   `.node-version` and `volta.node` against each other.
-- `--json`, `--quiet`, `--ignore <rule>` and a `"nodedoctor"` key in `package.json`.
+- `--json`, `--quiet`, `--ignore <rule>` and a `"nodealign"` key in `package.json`.

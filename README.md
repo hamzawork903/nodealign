@@ -1,9 +1,9 @@
-# nodedoctor
+# nodealign
 
 Find where your project disagrees with itself about which Node version it is for.
 
 ```sh
-npx nodedoctor
+npx nodealign
 ```
 
 No setup, no runtime dependencies, no network. It only reads local files. Node 18+.
@@ -78,7 +78,7 @@ The baseline is the lowest major in `engines.node`. Without one, it is the first
 | 22 | ES2024 | ES2024 |
 | 24 | ES2024 | ES2024 |
 
-This table is nodedoctor's own choice, not an official one. The `lib` column follows the
+This table is nodealign's own choice, not an official one. The `lib` column follows the
 [tsconfig/bases](https://github.com/tsconfig/bases) configs, so it can allow more than Node has:
 Node 18 lacks ES2023 methods such as `toSorted`. The table lives in one file, `src/targets.ts`.
 
@@ -92,14 +92,14 @@ Node 18 lacks ES2023 methods such as `toSorted`. The table lives in one file, `s
 
 (from each project's own description, December 2026; features change, so check their docs)
 
-What nodedoctor adds: it holds `engines`, `@types/node`, the version pins and the `tsconfig.json`
+What nodealign adds: it holds `engines`, `@types/node`, the version pins and the `tsconfig.json`
 `target` and `lib` against each other in one run. It does **not** check your installed Node or your
 dependencies' `engines`; use the tools above for that.
 
 ## Options
 
 ```sh
-npx nodedoctor [folder] [options]
+npx nodealign [folder] [options]
 ```
 
 | Flag | What it does |
@@ -115,7 +115,7 @@ Exit codes: `0` clean, `1` mismatch, `2` error.
 
 ```json
 {
-  "nodedoctor": {
+  "nodealign": {
     "ignore": ["lib-node"]
   }
 }
@@ -126,7 +126,7 @@ Exit codes: `0` clean, `1` mismatch, `2` error.
 One folder is checked per run. Pass each package as the argument:
 
 ```sh
-npx nodedoctor packages/api
+npx nodealign packages/api
 ```
 
 A relative `extends` may point outside that folder, such as `../../tsconfig.base.json`.
@@ -139,14 +139,14 @@ on: [push, pull_request]
 permissions:
   contents: read
 jobs:
-  nodedoctor:
+  nodealign:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npx --yes nodedoctor
+      - run: npx --yes nodealign
 ```
 
 ## Limits
@@ -164,7 +164,7 @@ jobs:
 
 For maintainers: publishing is manual. Add an npm token as a repository secret named `NPM_TOKEN`,
 then run the `publish` workflow from the GitHub Actions tab. It installs, tests, does a dry-run pack
-and publishes to npm as `nodedoctor`.
+and publishes to npm as `nodealign`.
 
 ## License
 

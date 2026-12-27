@@ -3,7 +3,7 @@ import * as fs from "node:fs";
 import * as path from "node:path";
 import { RULES, run, type Options, type Result } from "./index";
 
-const HELP = `Usage: nodedoctor [folder] [options]
+const HELP = `Usage: nodealign [folder] [options]
 
 Reports when package.json engines, @types/node, tsconfig.json and Node version pins disagree.
 
@@ -103,6 +103,6 @@ function main(argv: string[]): number {
 try {
   process.exitCode = main(process.argv.slice(2));
 } catch (error) {
-  console.error(`nodedoctor: ${(error as Error).message}`);
+  console.error(`nodealign: ${(error as Error).message}`);
   process.exitCode = 2;
 }

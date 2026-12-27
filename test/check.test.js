@@ -12,7 +12,7 @@ const fixture = (...parts) => path.join(__dirname, "fixtures", ...parts);
  * fixtures, because git and npm leave node_modules folders out.
  */
 function project(t, files) {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "nodedoctor-"));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "nodealign-"));
   t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
   for (const [name, content] of Object.entries(files)) {
     fs.mkdirSync(path.dirname(path.join(dir, name)), { recursive: true });
@@ -180,7 +180,7 @@ test("extends: an installed package is followed, through its own chain", (t) => 
 test("extends: a package that is not installed is a note", (t) => {
   const dir = project(t, {
     "package.json": manifest(">=18"),
-    "tsconfig.json": { extends: "nodedoctor-missing-config" },
+    "tsconfig.json": { extends: "nodealign-missing-config" },
   });
   const result = run({ dir });
   assert.equal(result.ok, true);
@@ -312,14 +312,14 @@ test("ignore turns rules off and says which", () => {
 });
 
 test("ignore in package.json config", (t) => {
-  const config = { nodedoctor: { ignore: ["types-node"] } };
+  const config = { nodealign: { ignore: ["types-node"] } };
   const dir = project(t, { "package.json": manifest(">=18", "^22.0.0", config) });
   assert.equal(run({ dir }).ok, true);
 });
 
 test("unknown rules and bad config are errors", (t) => {
   assert.throws(() => run({ dir: fixture("clean"), ignore: ["nope"] }), /unknown rule/);
-  const bad = (nodedoctor) => () => run({ dir: project(t, { "package.json": { nodedoctor } }) });
+  const bad = (nodealign) => () => run({ dir: project(t, { "package.json": { nodealign } }) });
   assert.throws(bad({ ignroe: [] }), /unknown key/);
   assert.throws(bad({ ignore: "types-node" }), /wrong type/);
   assert.throws(bad([]), /must be an object/);
