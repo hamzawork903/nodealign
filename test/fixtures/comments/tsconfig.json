@@ -1,0 +1,13 @@
+/* A block comment
+   over two lines, with "target": "ES3" inside. */
+{
+  "compilerOptions": {
+    // "target": "ES5",
+    "paths": { "@/*": ["./src/*"] }, // "/*" inside a string is not a comment
+    "target": "ESNext", /* trailing commas follow */
+    "lib": [
+      "es2022",
+      "dom",
+    ],
+  },
+}

@@ -1,0 +1,47 @@
+{
+  "name": "nodedoctor",
+  "version": "0.1.0",
+  "description": "Zero-setup check that engines, @types/node, tsconfig and .nvmrc agree on a Node version",
+  "keywords": [
+    "node",
+    "nodejs",
+    "engines",
+    "types-node",
+    "tsconfig",
+    "nvmrc",
+    "volta",
+    "node-version",
+    "cli",
+    "lint",
+    "ci",
+    "typescript"
+  ],
+  "license": "MIT",
+  "author": "Hamza",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hamzawork903/nodedoctor.git"
+  },
+  "bugs": {
+    "url": "https://github.com/hamzawork903/nodedoctor/issues"
+  },
+  "homepage": "https://github.com/hamzawork903/nodedoctor#readme",
+  "bin": {
+    "nodedoctor": "dist/cli.js"
+  },
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": ["dist", "README.md", "LICENSE"],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsc",
+    "test": "tsc && node --test test/parse.test.js test/check.test.js test/cli.test.js",
+    "prepare": "tsc"
+  },
+  "devDependencies": {
+    "@types/node": "^18.19.0",
+    "typescript": "^5.6.0"
+  }
+}

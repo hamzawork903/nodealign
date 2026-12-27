@@ -1,0 +1,7 @@
+{
+  // No ".json" here, as TypeScript allows.
+  "extends": "./tsconfig.base",
+  "compilerOptions": {
+    "lib": ["ES2023"]
+  }
+}
